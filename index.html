@@ -3,15 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Masbha + Fatu — Enchanted Tree of Love</title>
+  <title>Masbha + Fatu — Lanterns of Love Tree</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --text-light: #fff3f7;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -23,9 +19,9 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 35%, #2b0d30 0%, #14061d 55%, #07020c 100%);
-      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-      color: var(--text-light);
+      background: linear-gradient(180deg, #04111a 0%, #0b2230 48%, #2a1829 82%, #07131c 100%);
+      font-family: "Cinzel", Georgia, serif;
+      color: #fff6ea;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
@@ -47,19 +43,38 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: clamp(14px, 3vw, 28px);
+      padding: clamp(14px, 3vw, 26px);
       z-index: 2;
     }
 
-    .top-whisper {
-      font-size: clamp(0.85rem, 1.55vw, 1.08rem);
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: rgba(255, 226, 238, 0.78);
-      text-shadow: 0 2px 18px rgba(255, 77, 136, 0.45);
+    .banner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
       opacity: 0;
-      animation: fadeDown 1.8s ease 0.6s forwards;
+      animation: glideDown 1.6s ease 0.5s forwards;
       text-align: center;
+    }
+
+    .banner-names {
+      font-family: "Dancing Script", cursive, serif;
+      font-size: clamp(1.5rem, 3.2vw, 2.3rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: linear-gradient(90deg, #ffd6a5 0%, #fff4e8 50%, #ffadc6 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 14px rgba(255, 173, 198, 0.35));
+    }
+
+    .banner-sub {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: clamp(0.68rem, 1.25vw, 0.85rem);
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: rgba(255, 224, 194, 0.72);
     }
 
     .controls {
@@ -69,36 +84,37 @@
       justify-content: center;
       gap: 8px 10px;
       align-items: center;
-      background: rgba(22, 8, 28, 0.48);
-      border: 1px solid rgba(255, 178, 206, 0.24);
+      background: rgba(7, 22, 32, 0.54);
+      border: 1px solid rgba(255, 212, 168, 0.28);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       padding: 8px 14px;
-      border-radius: 999px;
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 232, 200, 0.1);
       opacity: 0;
-      animation: fadeUp 1.5s ease 1.4s forwards;
+      animation: glideUp 1.5s ease 1.2s forwards;
     }
 
     .btn {
       appearance: none;
-      border: 1px solid rgba(255, 182, 210, 0.28);
-      background: linear-gradient(135deg, rgba(255, 92, 138, 0.2), rgba(185, 36, 98, 0.16));
-      color: #ffedf4;
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      padding: 6px 14px;
-      border-radius: 999px;
+      border: 1px solid rgba(255, 212, 168, 0.32);
+      background: linear-gradient(135deg, rgba(255, 188, 128, 0.18), rgba(255, 108, 145, 0.16));
+      color: #fff2e2;
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 8px;
       cursor: pointer;
-      transition: transform 0.22s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.2s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .btn:hover {
-      background: linear-gradient(135deg, rgba(255, 92, 138, 0.38), rgba(215, 48, 118, 0.3));
-      border-color: rgba(255, 218, 232, 0.65);
-      box-shadow: 0 0 18px rgba(255, 84, 138, 0.45);
+      background: linear-gradient(135deg, rgba(255, 198, 140, 0.34), rgba(255, 118, 154, 0.3));
+      border-color: rgba(255, 228, 190, 0.7);
+      box-shadow: 0 0 18px rgba(255, 184, 132, 0.35);
       transform: translateY(-1px);
     }
 
@@ -107,9 +123,9 @@
     }
 
     .hint {
-      font-size: 0.86rem;
-      font-style: italic;
-      color: rgba(255, 222, 234, 0.7);
+      font-family: "Dancing Script", cursive, serif;
+      font-size: 1.05rem;
+      color: rgba(255, 226, 198, 0.78);
       padding: 0 6px;
     }
 
@@ -117,16 +133,12 @@
       .hint {
         display: none;
       }
-      .controls {
-        border-radius: 22px;
-        padding: 8px 12px;
-      }
     }
 
-    @keyframes fadeDown {
+    @keyframes glideDown {
       from {
         opacity: 0;
-        transform: translateY(-10px);
+        transform: translateY(-12px);
       }
       to {
         opacity: 1;
@@ -134,10 +146,10 @@
       }
     }
 
-    @keyframes fadeUp {
+    @keyframes glideUp {
       from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(12px);
       }
       to {
         opacity: 1;
@@ -147,15 +159,18 @@
   </style>
 </head>
 <body>
-  <canvas id="scene" aria-label="Enchanted Animated Love Tree for Masbha + Fatu"></canvas>
+  <canvas id="scene" aria-label="Golden Lantern Love Tree for Masbha + Fatu"></canvas>
 
   <div class="hud">
-    <div class="top-whisper">Masbha &hearts; Fatu &bull; Forever Blooming</div>
+    <div class="banner">
+      <div class="banner-names">Masbha + Fatu</div>
+      <div class="banner-sub">Lanterns of Eternal Love</div>
+    </div>
     <div class="controls">
-      <button class="btn" id="replayBtn" type="button">Replay Growth</button>
-      <button class="btn" id="waveBtn" type="button">Bloom Wave</button>
-      <button class="btn" id="burstBtn" type="button">Shower Love &hearts;</button>
-      <span class="hint">Move or click anywhere</span>
+      <button class="btn" id="replayBtn" type="button">Regrow Twin Vines</button>
+      <button class="btn" id="chimeBtn" type="button">Golden Breeze</button>
+      <button class="btn" id="lanternBtn" type="button">Release Lanterns</button>
+      <span class="hint">Tap anywhere to send a wish</span>
     </div>
   </div>
 
@@ -164,10 +179,9 @@
       const canvas = document.getElementById("scene");
       const ctx = canvas.getContext("2d");
       const replayBtn = document.getElementById("replayBtn");
-      const waveBtn = document.getElementById("waveBtn");
-      const burstBtn = document.getElementById("burstBtn");
+      const chimeBtn = document.getElementById("chimeBtn");
+      const lanternBtn = document.getElementById("lanternBtn");
 
-      // Deterministic PRNG for a balanced, natural silhouette on every screen size
       function createRng(seed) {
         let s = seed >>> 0;
         return () => {
@@ -176,16 +190,14 @@
         };
       }
 
-      // Rich jewel-tone gradient palettes for 3D glossy hearts
-      const HEART_PALETTES = [
-        { top: "#ff7aa6", mid: "#ff2e6b", bot: "#980938", glow: "#ff477e" },
-        { top: "#ff8fb4", mid: "#e81d62", bot: "#8a0a3d", glow: "#ff5c93" },
-        { top: "#ff7292", mid: "#e01b52", bot: "#7d092b", glow: "#ff3e70" },
-        { top: "#ff94c2", mid: "#d81e78", bot: "#780b47", glow: "#f74596" },
-        { top: "#ff88a8", mid: "#ff3b73", bot: "#a30f3d", glow: "#ff5488" },
-        { top: "#ffa3b8", mid: "#ec2f64", bot: "#911038", glow: "#ff668c" },
-        { top: "#ff7eb3", mid: "#c9185c", bot: "#6e0a34", glow: "#ee3b80" },
-        { top: "#ff99b8", mid: "#f02468", bot: "#8f0e40", glow: "#ff4d88" }
+      // Warm coral-rose, amber-gold, ruby & pearl-rose heart lantern palettes
+      const LANTERN_PALETTES = [
+        { top: "#ffd4a8", mid: "#ff6b8b", bot: "#9c1942", rim: "#ffe7c7", glow: "#ff9d7a" },
+        { top: "#ffbe9d", mid: "#f54978", bot: "#8c1138", rim: "#ffe0c2", glow: "#ff758f" },
+        { top: "#ffe0b2", mid: "#ff7f6e", bot: "#a6243a", rim: "#fff0d6", glow: "#ffb088" },
+        { top: "#ffc4dc", mid: "#e83e7c", bot: "#7e1244", rim: "#ffe6f0", glow: "#ff78ad" },
+        { top: "#ffd89c", mid: "#f05a6e", bot: "#961734", rim: "#ffedc9", glow: "#ff9a76" },
+        { top: "#ffb8cc", mid: "#d93268", bot: "#750d34", rim: "#ffe2ec", glow: "#ff6495" }
       ];
 
       let width = 0;
@@ -193,27 +205,23 @@
       let dpr = 1;
 
       let stars = [];
-      let shootingStars = [];
-      let branches = [];
-      let sapPulses = [];
-      let canopyHearts = [];
-      let fallingHearts = [];
+      let boughs = [];
+      let hangingHearts = [];
+      let crownHearts = [];
+      let skyLanterns = [];
+      let wishLanterns = [];
       let fireflies = [];
-      let grassBlades = [];
-      let burstHearts = [];
-      let trailSparks = [];
-      let rings = [];
-      let groundHearts = [];
+      let ripples = [];
       let heartSprites = [];
 
       let startTime = performance.now();
-      let waveTriggerTime = -999;
-      let nextShootingStarAt = 2.5;
-      let treeOrigin = { x: 0, y: 0 };
+      let chimeStartTime = -999;
+      let shorelineY = 0;
+      let treeBase = { x: 0, y: 0 };
       let treeScale = 1;
-      let centerHeartPos = { x: 0, y: 0, size: 108 };
+      let crestPos = { x: 0, y: 0, size: 100 };
 
-      const pointer = { x: -9999, y: -9999, lastX: -9999, lastY: -9999, active: false };
+      const pointer = { x: -9999, y: -9999, active: false };
 
       const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
       const easeOutCubic = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
@@ -225,18 +233,6 @@
         return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
       };
 
-      function heartPoint(t, scale = 1) {
-        const x = 16 * Math.pow(Math.sin(t), 3);
-        const y = -(
-          13 * Math.cos(t) -
-          5 * Math.cos(2 * t) -
-          2 * Math.cos(3 * t) -
-          Math.cos(4 * t)
-        );
-        return { x: x * scale, y: y * scale };
-      }
-
-      // Vector heart path centered visually near (0, 0)
       function traceHeartPath(c, size) {
         const s = size;
         c.beginPath();
@@ -248,76 +244,69 @@
         c.closePath();
       }
 
-      // Pre-render high-resolution 3D glossy heart sprites with "Masbha + Fatu" inside
-      const SPRITE_CANVAS_SIZE = 240;
-      const SPRITE_BASE_HEART_SIZE = 132;
+      // Pre-render high-res lantern-style hearts with Dancing Script + Cinzel typography
+      const SPRITE_DIM = 240;
+      const SPRITE_HEART_SIZE = 132;
 
       function buildHeartSprites() {
-        heartSprites = HEART_PALETTES.map((pal) => {
+        heartSprites = LANTERN_PALETTES.map((pal) => {
           const off = document.createElement("canvas");
-          off.width = SPRITE_CANVAS_SIZE;
-          off.height = SPRITE_CANVAS_SIZE;
+          off.width = SPRITE_DIM;
+          off.height = SPRITE_DIM;
           const oc = off.getContext("2d");
-          const cx = SPRITE_CANVAS_SIZE * 0.5;
-          const cy = SPRITE_CANVAS_SIZE * 0.58;
-          const s = SPRITE_BASE_HEART_SIZE;
+          const cx = SPRITE_DIM * 0.5;
+          const cy = SPRITE_DIM * 0.58;
+          const s = SPRITE_HEART_SIZE;
 
           oc.save();
           oc.translate(cx, cy);
 
-          // Soft ambient outer bloom
+          // Warm lantern aura
           oc.shadowColor = pal.glow;
-          oc.shadowBlur = 18;
+          oc.shadowBlur = 20;
           traceHeartPath(oc, s);
-          const bodyGrad = oc.createLinearGradient(0, -s * 0.65, 0, s * 0.35);
-          bodyGrad.addColorStop(0, pal.top);
-          bodyGrad.addColorStop(0.45, pal.mid);
-          bodyGrad.addColorStop(1, pal.bot);
-          oc.fillStyle = bodyGrad;
+          const grad = oc.createRadialGradient(0, -s * 0.25, s * 0.08, 0, -s * 0.12, s * 0.72);
+          grad.addColorStop(0, pal.top);
+          grad.addColorStop(0.52, pal.mid);
+          grad.addColorStop(1, pal.bot);
+          oc.fillStyle = grad;
           oc.fill();
           oc.shadowBlur = 0;
 
-          // Inner glossy highlight clipped to heart shape
+          // Inner warm candle-like center glow
           oc.save();
           oc.clip();
-          const sheen = oc.createRadialGradient(-s * 0.24, -s * 0.44, 2, -s * 0.2, -s * 0.38, s * 0.58);
-          sheen.addColorStop(0, "rgba(255, 255, 255, 0.42)");
-          sheen.addColorStop(0.5, "rgba(255, 210, 228, 0.12)");
-          sheen.addColorStop(1, "rgba(255, 255, 255, 0)");
-          oc.fillStyle = sheen;
-          oc.fillRect(-s, -s, s * 2, s * 2);
-
-          // Subtle lower rim bounce light
-          const rimBounce = oc.createRadialGradient(s * 0.2, s * 0.15, 2, s * 0.16, s * 0.1, s * 0.55);
-          rimBounce.addColorStop(0, "rgba(255, 190, 215, 0.22)");
-          rimBounce.addColorStop(1, "rgba(255, 190, 215, 0)");
-          oc.fillStyle = rimBounce;
+          const candle = oc.createRadialGradient(0, -s * 0.18, 2, 0, -s * 0.18, s * 0.48);
+          candle.addColorStop(0, "rgba(255, 246, 224, 0.36)");
+          candle.addColorStop(1, "rgba(255, 246, 224, 0)");
+          oc.fillStyle = candle;
           oc.fillRect(-s, -s, s * 2, s * 2);
           oc.restore();
 
-          // Delicate rose-gold rim stroke
+          // Gold-ivory filigree border
           traceHeartPath(oc, s);
-          oc.lineWidth = 2.6;
-          oc.strokeStyle = "rgba(255, 232, 224, 0.62)";
+          oc.lineWidth = 2.8;
+          oc.strokeStyle = pal.rim;
           oc.stroke();
 
-          // Crisp "Masbha + Fatu" calligraphy inside every heart
+          // New Typography: Dancing Script + Cinzel gold-ivory badge style
           oc.textAlign = "center";
           oc.textBaseline = "middle";
           oc.lineJoin = "round";
 
-          oc.font = `700 ${s * 0.215}px "Cormorant Garamond", Georgia, serif`;
-          oc.lineWidth = 5.2;
-          oc.strokeStyle = "rgba(58, 4, 24, 0.72)";
-          oc.strokeText("Masbha", 0, -s * 0.29, s * 0.94);
-          oc.fillStyle = "#fff9fb";
-          oc.fillText("Masbha", 0, -s * 0.29, s * 0.94);
+          oc.font = `700 ${s * 0.235}px "Dancing Script", Georgia, cursive`;
+          oc.lineWidth = 5.4;
+          oc.strokeStyle = "rgba(62, 8, 26, 0.78)";
+          oc.strokeText("Masbha", 0, -s * 0.31, s * 0.94);
+          oc.fillStyle = "#fff9ef";
+          oc.fillText("Masbha", 0, -s * 0.31, s * 0.94);
 
-          oc.font = `italic 700 ${s * 0.2}px "Cormorant Garamond", Georgia, serif`;
-          oc.lineWidth = 4.8;
-          oc.strokeText("+ Fatu", 0, -s * 0.075, s * 0.85);
-          oc.fillStyle = "#ffe5b8";
-          oc.fillText("+ Fatu", 0, -s * 0.075, s * 0.85);
+          // Tiny golden divider + Fatu in Cinzel small-caps style
+          oc.font = `700 ${s * 0.155}px "Cinzel", Georgia, serif`;
+          oc.lineWidth = 4.5;
+          oc.strokeText("+ FATU", 0, -s * 0.075, s * 0.84);
+          oc.fillStyle = "#ffe1a8";
+          oc.fillText("+ FATU", 0, -s * 0.075, s * 0.84);
 
           oc.restore();
           return off;
@@ -328,311 +317,237 @@
         if (alpha <= 0.01 || size <= 0.6) return;
         const sprite = heartSprites[paletteIndex % heartSprites.length];
         if (!sprite) return;
-        const drawScale = size / SPRITE_BASE_HEART_SIZE;
-        const drawDim = SPRITE_CANVAS_SIZE * drawScale;
+        const scale = size / SPRITE_HEART_SIZE;
+        const dim = SPRITE_DIM * scale;
 
         c.save();
         c.translate(x, y);
         c.rotate(rotation);
         c.globalAlpha = alpha;
-        c.drawImage(
-          sprite,
-          -drawDim * 0.5,
-          -drawDim * 0.58,
-          drawDim,
-          drawDim
-        );
+        c.drawImage(sprite, -dim * 0.5, -dim * 0.58, dim, dim);
         c.restore();
       }
 
-      // Eval quadratic Bezier point & tangent at t
-      function evalQuadBezier(b, t, swayX) {
-        const endX = b.x2 + swayX;
-        const endY = b.y2 + Math.abs(swayX) * 0.07;
-        const ctrlX = b.cx + swayX * 0.5;
-        const ctrlY = b.cy;
-        const inv = 1 - t;
+      // Evaluate cubic Bezier point
+      function evalCubic(p0, p1, p2, p3, t) {
+        const u = 1 - t;
+        const uu = u * u;
+        const tt = t * t;
         return {
-          x: inv * inv * b.x1 + 2 * inv * t * ctrlX + t * t * endX,
-          y: inv * inv * b.y1 + 2 * inv * t * ctrlY + t * t * endY
+          x: uu * u * p0.x + 3 * uu * t * p1.x + 3 * u * tt * p2.x + tt * t * p3.x,
+          y: uu * u * p0.y + 3 * uu * t * p1.y + 3 * u * tt * p2.y + tt * t * p3.y
         };
       }
 
       function buildScene() {
-        const rng = createRng(20261207);
-        const groundY = height * 0.875;
-        treeOrigin = { x: width * 0.5, y: groundY };
+        const rng = createRng(771207);
+        shorelineY = height * 0.79;
         const minDim = Math.min(width, height);
-        treeScale = clamp(minDim / 780, 0.52, 1.32);
+        treeScale = clamp(minDim / 780, 0.54, 1.32);
+        treeBase = { x: width * 0.5, y: shorelineY + 4 * treeScale };
 
-        // 1. Twinkling sky stars
+        // 1. Starry night-to-sunset sky
         stars = [];
-        const starCount = Math.floor(clamp((width * height) / 8200, 80, 190));
+        const starCount = Math.floor(clamp((width * height) / 9000, 70, 170));
         for (let i = 0; i < starCount; i++) {
           stars.push({
             x: rng() * width,
-            y: rng() * groundY * 0.9,
-            r: 0.55 + rng() * 1.85,
+            y: rng() * shorelineY * 0.78,
+            r: 0.6 + rng() * 1.7,
             phase: rng() * Math.PI * 2,
-            speed: 0.7 + rng() * 2.1,
-            tint: rng() > 0.72 ? "#ffd6e8" : rng() > 0.5 ? "#ffe9c8" : "#ffffff",
-            cross: rng() > 0.9
+            speed: 0.8 + rng() * 2.0,
+            tint: rng() > 0.6 ? "#ffe3c2" : "#ffffff"
           });
         }
 
-        // 2. Recursive organic branches + flowing sap energy paths
-        branches = [];
-        const branchTips = [];
+        // 2. Sweeping Willow / Bonsai Twin-Arch Tree Boughs (cubic Bezier curves)
+        boughs = [];
+        const sc = treeScale;
+        const bx = treeBase.x;
+        const by = treeBase.y;
 
-        function growBranch(x, y, angle, length, thickness, depth, maxDepth, delay) {
-          const bend = (rng() - 0.5) * 0.25;
-          const endX = x + Math.cos(angle) * length;
-          const endY = y + Math.sin(angle) * length;
-          const midX = (x + endX) * 0.5 + Math.cos(angle + Math.PI / 2) * length * bend;
-          const midY = (y + endY) * 0.5 + Math.sin(angle + Math.PI / 2) * length * bend;
+        // Twin intertwined S-curve trunks arching left and right into wide weeping limbs
+        boughs.push({
+          id: "trunk-main",
+          p0: { x: bx - 12 * sc, y: by },
+          p1: { x: bx - 68 * sc, y: by - 115 * sc },
+          p2: { x: bx + 55 * sc, y: by - 215 * sc },
+          p3: { x: bx - 8 * sc, y: by - 295 * sc },
+          w1: 28 * sc,
+          w2: 11 * sc,
+          delay: 0.15,
+          duration: 1.35,
+          swayAmp: 7 * sc,
+          isTrunk: true
+        });
 
-          const duration = 0.42 + (maxDepth - depth) * 0.05;
-          const branchObj = {
-            x1: x,
-            y1: y,
-            cx: midX,
-            cy: midY,
-            x2: endX,
-            y2: endY,
-            w1: thickness,
-            w2: thickness * (depth === maxDepth ? 0.42 : 0.68),
-            depth,
-            maxDepth,
-            delay,
-            duration,
-            swayFactor: Math.pow(depth / maxDepth, 1.35)
-          };
-          branches.push(branchObj);
+        boughs.push({
+          id: "trunk-twin",
+          p0: { x: bx + 14 * sc, y: by },
+          p1: { x: bx + 62 * sc, y: by - 108 * sc },
+          p2: { x: bx - 48 * sc, y: by - 208 * sc },
+          p3: { x: bx + 12 * sc, y: by - 286 * sc },
+          w1: 22 * sc,
+          w2: 9 * sc,
+          delay: 0.25,
+          duration: 1.35,
+          swayAmp: 7 * sc,
+          isTrunk: true
+        });
 
-          if (depth >= 3) {
-            branchTips.push({
-              x: endX,
-              y: endY,
-              depth,
-              appearAt: delay + duration * 0.78
-            });
-          }
+        // Wide sweeping weeping boughs arcing outward & drooping gently at the ends
+        const limbSpecs = [
+          // Left sweeping limbs
+          { start: 0.56, trunk: 0, dx1: -95, dy1: -75, dx2: -215, dy2: -45, dx3: -265, dy3: 45, w1: 11, w2: 2.6, delay: 0.95 },
+          { start: 0.72, trunk: 0, dx1: -85, dy1: -95, dx2: -175, dy2: -95, dx3: -215, dy3: -15, w1: 9.5, w2: 2.2, delay: 1.1 },
+          { start: 0.88, trunk: 0, dx1: -65, dy1: -85, dx2: -135, dy2: -115, dx3: -165, dy3: -52, w1: 7.5, w2: 2.0, delay: 1.25 },
+          { start: 0.98, trunk: 0, dx1: -35, dy1: -75, dx2: -85, dy2: -102, dx3: -110, dy3: -68, w1: 6.2, w2: 1.8, delay: 1.35 },
+          // Right sweeping limbs
+          { start: 0.54, trunk: 1, dx1: 95, dy1: -72, dx2: 215, dy2: -40, dx3: 268, dy3: 48, w1: 11, w2: 2.6, delay: 1.0 },
+          { start: 0.7, trunk: 1, dx1: 88, dy1: -95, dx2: 180, dy2: -92, dx3: 220, dy3: -12, w1: 9.5, w2: 2.2, delay: 1.15 },
+          { start: 0.86, trunk: 1, dx1: 68, dy1: -88, dx2: 138, dy2: -112, dx3: 168, dy3: -48, w1: 7.5, w2: 2.0, delay: 1.3 },
+          { start: 0.98, trunk: 1, dx1: 38, dy1: -76, dx2: 88, dy2: -100, dx3: 112, dy3: -66, w1: 6.2, w2: 1.8, delay: 1.4 },
+          // High crown arch
+          { start: 1.0, trunk: 0, dx1: -20, dy1: -65, dx2: 22, dy2: -105, dx3: 48, dy3: -82, w1: 5.5, w2: 1.8, delay: 1.45 },
+          { start: 1.0, trunk: 1, dx1: 18, dy1: -62, dx2: -24, dy2: -102, dx3: -52, dy3: -78, w1: 5.5, w2: 1.8, delay: 1.48 }
+        ];
 
-          if (depth >= maxDepth) return;
-
-          const nextDelay = delay + duration * 0.68;
-          const spread = 0.31 + rng() * 0.18 + (depth === 1 ? 0.14 : 0);
-          const count = depth === 1 ? 2 : depth < 4 && rng() > 0.6 ? 3 : 2;
-
-          for (let i = 0; i < count; i++) {
-            const offset = count === 2 ? (i === 0 ? -1 : 1) * spread : (i - 1) * spread * 0.95;
-            const jitter = (rng() - 0.5) * 0.14;
-            const nextAngle = angle + offset + jitter - (angle > -Math.PI / 2 ? 0.06 : -0.06);
-            const lenFactor = 0.72 + rng() * 0.1;
-            growBranch(
-              endX,
-              endY,
-              nextAngle,
-              length * lenFactor,
-              thickness * 0.68,
-              depth + 1,
-              maxDepth,
-              nextDelay + i * 0.06
-            );
-          }
-        }
-
-        const trunkLen = 152 * treeScale;
-        const trunkWidth = 30 * treeScale;
-        growBranch(treeOrigin.x, treeOrigin.y + 8 * treeScale, -Math.PI / 2, trunkLen, trunkWidth, 1, 6, 0.35);
-
-        // Ambient glowing sap pulses running along branches
-        sapPulses = [];
-        for (let i = 0; i < 34; i++) {
-          const b = branches[Math.floor(rng() * branches.length)];
-          sapPulses.push({
-            branch: b,
-            progress: rng(),
-            speed: 0.38 + rng() * 0.55,
-            size: (2.2 + rng() * 2.5) * treeScale,
-            color: rng() > 0.4 ? "#ff9ec2" : "#ffe0a8"
+        for (const spec of limbSpecs) {
+          const parent = boughs[spec.trunk];
+          const anchor = evalCubic(parent.p0, parent.p1, parent.p2, parent.p3, spec.start);
+          boughs.push({
+            id: "limb",
+            p0: anchor,
+            p1: { x: anchor.x + spec.dx1 * sc, y: anchor.y + spec.dy1 * sc },
+            p2: { x: anchor.x + spec.dx2 * sc, y: anchor.y + spec.dy2 * sc },
+            p3: { x: anchor.x + spec.dx3 * sc, y: anchor.y + spec.dy3 * sc },
+            w1: spec.w1 * sc,
+            w2: spec.w2 * sc,
+            delay: spec.delay,
+            duration: 0.95,
+            swayAmp: 14 * sc,
+            isTrunk: false
           });
         }
 
-        // 3. Canopy of luminous "Masbha + Fatu" hearts in 3 depth layers
-        canopyHearts = [];
-        const canopyCenterX = treeOrigin.x;
-        const canopyCenterY = treeOrigin.y - 322 * treeScale;
-        centerHeartPos = {
-          x: canopyCenterX,
-          y: canopyCenterY + 6 * treeScale,
-          size: clamp(114 * treeScale, 74, 146)
+        // Centerpiece crest perched gracefully in the upper cradle of the twin trunks
+        crestPos = {
+          x: bx + 2 * sc,
+          y: by - 315 * sc,
+          size: clamp(98 * sc, 66, 128)
         };
 
-        const heartCloudCount = 175;
-        const canopyScale = 13.0 * treeScale;
-        for (let i = 0; i < heartCloudCount; i++) {
-          const t = rng() * Math.PI * 2;
-          const radial = 0.4 + Math.pow(rng(), 0.56) * 0.7;
-          const pt = heartPoint(t, canopyScale * radial);
-          const hx = canopyCenterX + pt.x * 1.15 + (rng() - 0.5) * 26 * treeScale;
-          const hy = canopyCenterY + pt.y * 1.0 + (rng() - 0.5) * 24 * treeScale;
+        // 3. Hanging Pendulum Heart Chimes suspended from golden threads along every sweeping bough!
+        hangingHearts = [];
+        for (let bi = 2; bi < boughs.length; bi++) {
+          const b = boughs[bi];
+          const count = 6;
+          for (let k = 1; k <= count; k++) {
+            const tPos = 0.22 + (k / count) * 0.76;
+            const anchor = evalCubic(b.p0, b.p1, b.p2, b.p3, tPos);
+            const distFromCrest = Math.hypot(anchor.x - crestPos.x, anchor.y - crestPos.y);
+            if (distFromCrest < crestPos.size * 0.72) continue;
 
-          const distFromCenter = Math.hypot(hx - centerHeartPos.x, hy - centerHeartPos.y);
-          if (distFromCenter < centerHeartPos.size * 0.86) continue;
-
-          const size = (24 + rng() * 21) * treeScale;
-          const normDist = clamp(distFromCenter / (250 * treeScale), 0, 1);
-          canopyHearts.push({
-            x: hx,
-            y: hy,
-            size,
-            rot: (rng() - 0.5) * 0.5,
-            paletteIndex: Math.floor(rng() * HEART_PALETTES.length),
-            alpha: 0.88 + rng() * 0.12,
-            delay: 1.75 + normDist * 1.65 + rng() * 0.6,
-            pulsePhase: rng() * Math.PI * 2,
-            pulseSpeed: 1.3 + rng() * 1.6,
-            swayAmp: (3 + rng() * 5.5) * treeScale,
-            layer: rng() > 0.65 ? 2 : rng() > 0.3 ? 1 : 0,
-            normDist
-          });
-        }
-
-        // Hearts clinging gracefully to outer branch tips
-        for (const tip of branchTips) {
-          const cluster = tip.depth >= 5 ? 2 : 1;
-          for (let j = 0; j < cluster; j++) {
-            const ang = rng() * Math.PI * 2;
-            const dist = (6 + rng() * 18) * treeScale;
-            const hx = tip.x + Math.cos(ang) * dist;
-            const hy = tip.y + Math.sin(ang) * dist;
-            const distFromCenter = Math.hypot(hx - centerHeartPos.x, hy - centerHeartPos.y);
-            if (distFromCenter < centerHeartPos.size * 0.9) continue;
-
-            const normDist = clamp(distFromCenter / (250 * treeScale), 0, 1);
-            canopyHearts.push({
-              x: hx,
-              y: hy,
-              size: (21 + rng() * 15) * treeScale,
-              rot: (rng() - 0.5) * 0.45,
-              paletteIndex: Math.floor(rng() * HEART_PALETTES.length),
-              alpha: 0.92,
-              delay: tip.appearAt + rng() * 0.55,
-              pulsePhase: rng() * Math.PI * 2,
-              pulseSpeed: 1.4 + rng() * 1.5,
-              swayAmp: (2.5 + rng() * 4.5) * treeScale,
-              layer: 2,
-              normDist
+            const cordLen = (26 + rng() * 58) * sc;
+            hangingHearts.push({
+              anchorX: anchor.x,
+              anchorY: anchor.y,
+              cordLen,
+              size: (23 + rng() * 14) * sc,
+              paletteIndex: Math.floor(rng() * LANTERN_PALETTES.length),
+              phase: rng() * Math.PI * 2,
+              freq: 1.15 + rng() * 0.7,
+              amp: 0.08 + rng() * 0.09,
+              delay: b.delay + tPos * b.duration * 0.85 + rng() * 0.35
             });
           }
         }
 
-        // 4. Resting hearts on the enchanted hill
-        groundHearts = [];
-        for (let i = 0; i < 28; i++) {
-          const spread = (rng() - 0.5) * Math.min(width * 0.7, 560 * treeScale);
-          groundHearts.push({
-            x: treeOrigin.x + spread,
-            y: groundY + 8 + rng() * (height - groundY - 20),
-            size: (15 + rng() * 11) * treeScale,
-            rot: (rng() - 0.5) * 0.85,
-            paletteIndex: Math.floor(rng() * HEART_PALETTES.length),
-            alpha: 0.56 + rng() * 0.34,
-            delay: 3.1 + rng() * 2.2
-          });
+        // 4. Blossom Love Hearts nestled right along the sweeping branches
+        crownHearts = [];
+        for (let bi = 2; bi < boughs.length; bi++) {
+          const b = boughs[bi];
+          const count = 7;
+          for (let k = 0; k < count; k++) {
+            const tPos = 0.16 + rng() * 0.82;
+            const pt = evalCubic(b.p0, b.p1, b.p2, b.p3, tPos);
+            const hx = pt.x + (rng() - 0.5) * 26 * sc;
+            const hy = pt.y + (rng() - 0.5) * 22 * sc;
+            if (Math.hypot(hx - crestPos.x, hy - crestPos.y) < crestPos.size * 0.84) continue;
+
+            crownHearts.push({
+              x: hx,
+              y: hy,
+              size: (21 + rng() * 16) * sc,
+              rot: (rng() - 0.5) * 0.45,
+              paletteIndex: Math.floor(rng() * LANTERN_PALETTES.length),
+              phase: rng() * Math.PI * 2,
+              delay: b.delay + tPos * b.duration * 0.8 + rng() * 0.35,
+              alpha: 0.9
+            });
+          }
         }
 
-        // 5. Swaying meadow grass silhouettes along the hill crest
-        grassBlades = [];
-        const bladeCount = Math.floor(clamp(width / 11, 55, 130));
-        for (let i = 0; i < bladeCount; i++) {
-          const gx = (i / (bladeCount - 1)) * width + (rng() - 0.5) * 10;
-          const hillOffset = Math.pow((gx - width * 0.5) / (width * 0.5), 2) * 20;
-          grassBlades.push({
-            x: gx,
-            y: groundY - 6 + hillOffset + rng() * 8,
-            h: (12 + rng() * 20) * treeScale,
-            lean: (rng() - 0.5) * 10,
-            phase: rng() * Math.PI * 2
-          });
+        // 5. Rising Sky-Lantern Love Hearts floating upward into the stars
+        skyLanterns = [];
+        for (let i = 0; i < 16; i++) {
+          skyLanterns.push(createSkyLantern(rng, true));
         }
 
-        // 6. Drifting falling love hearts
-        fallingHearts = [];
-        for (let i = 0; i < 20; i++) {
-          fallingHearts.push(createFallingHeart(rng, true));
-        }
-
-        // 7. Rising golden & rose fireflies
+        // 6. Floating golden fireflies near the tree & shore
         fireflies = [];
-        for (let i = 0; i < 48; i++) {
+        for (let i = 0; i < 40; i++) {
           fireflies.push({
             x: rng() * width,
-            y: rng() * groundY,
+            y: rng() * shorelineY,
             vx: (rng() - 0.5) * 18,
-            vy: -9 - rng() * 20,
-            r: (1.4 + rng() * 2.4) * treeScale,
+            vy: -7 - rng() * 14,
+            r: (1.3 + rng() * 2.2) * sc,
             phase: rng() * Math.PI * 2,
-            color: rng() > 0.42 ? "#ffc2dc" : "#ffe0a3"
+            color: rng() > 0.4 ? "#ffd99e" : "#ffadc6"
           });
         }
       }
 
-      function createFallingHeart(rng = Math.random, randomY = false) {
-        const spreadX = (rng() - 0.5) * 320 * treeScale;
-        const startY = centerHeartPos.y + (rng() - 0.5) * 165 * treeScale;
+      function createSkyLantern(rng = Math.random, randomHeight = false) {
+        const sc = treeScale;
+        const startX = treeBase.x + (rng() - 0.5) * 340 * sc;
+        const startY = crestPos.y + (rng() - 0.5) * 130 * sc;
         return {
-          x: treeOrigin.x + spreadX,
-          y: randomY ? startY + rng() * (treeOrigin.y - startY) : startY,
-          vx: 8 + rng() * 18,
-          vy: 24 + rng() * 26,
-          size: (18 + rng() * 11) * treeScale,
-          rot: (rng() - 0.5) * 0.65,
-          rotSpeed: (rng() - 0.5) * 1.1,
+          x: startX,
+          y: randomHeight ? rng() * startY : startY,
+          vy: -22 - rng() * 22,
+          vx: (rng() - 0.5) * 14,
+          size: (18 + rng() * 11) * sc,
           swayPhase: rng() * Math.PI * 2,
-          paletteIndex: Math.floor(rng() * HEART_PALETTES.length),
+          paletteIndex: Math.floor(rng() * LANTERN_PALETTES.length),
           alpha: 0.78 + rng() * 0.22
         };
       }
 
-      function spawnBurst(x, y, count = 16) {
-        rings.push({
+      function spawnWish(x, y, count = 7) {
+        ripples.push({
           x,
-          y,
-          radius: 8,
-          maxRadius: 95 * Math.max(treeScale, 0.8),
-          life: 1,
-          color: "#ff8ab3"
+          y: Math.max(y, shorelineY + 10),
+          r: 6,
+          maxR: 75 * treeScale,
+          life: 1
         });
         for (let i = 0; i < count; i++) {
-          const angle = Math.random() * Math.PI * 2;
-          const speed = 50 + Math.random() * 155;
-          burstHearts.push({
-            x,
-            y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - 55,
-            size: (20 + Math.random() * 15) * Math.max(treeScale, 0.8),
-            rot: (Math.random() - 0.5) * 0.7,
-            rotSpeed: (Math.random() - 0.5) * 1.5,
-            paletteIndex: Math.floor(Math.random() * HEART_PALETTES.length),
+          const spread = (i - (count - 1) / 2) * 18;
+          wishLanterns.push({
+            x: x + (Math.random() - 0.5) * 26,
+            y: y + (Math.random() - 0.5) * 18,
+            vx: spread * 1.4 + (Math.random() - 0.5) * 26,
+            vy: -42 - Math.random() * 52,
+            size: (20 + Math.random() * 14) * Math.max(treeScale, 0.8),
+            rot: (Math.random() - 0.5) * 0.4,
+            paletteIndex: Math.floor(Math.random() * LANTERN_PALETTES.length),
             life: 1,
-            decay: 0.4 + Math.random() * 0.32
+            decay: 0.24 + Math.random() * 0.16,
+            phase: Math.random() * Math.PI * 2
           });
         }
-      }
-
-      function spawnTrailSpark(x, y) {
-        trailSparks.push({
-          x: x + (Math.random() - 0.5) * 8,
-          y: y + (Math.random() - 0.5) * 8,
-          vx: (Math.random() - 0.5) * 24,
-          vy: -15 - Math.random() * 25,
-          r: 1.6 + Math.random() * 2.2,
-          life: 1,
-          color: Math.random() > 0.4 ? "#ffb3d1" : "#ffe1a8"
-        });
       }
 
       function resize() {
@@ -649,634 +564,410 @@
         buildScene();
       }
 
-      function drawBackground(t) {
-        const groundY = treeOrigin.y;
-        const skyGrad = ctx.createLinearGradient(0, 0, 0, height);
-        skyGrad.addColorStop(0, "#06020d");
-        skyGrad.addColorStop(0.38, "#160621");
-        skyGrad.addColorStop(0.78, "#310e31");
-        skyGrad.addColorStop(1, "#140516");
-        ctx.fillStyle = skyGrad;
-        ctx.fillRect(0, 0, width, height);
+      function drawSkyAndWater(t) {
+        // Deep midnight-teal to warm sunset-rose horizon sky
+        const sky = ctx.createLinearGradient(0, 0, 0, shorelineY);
+        sky.addColorStop(0, "#04111a");
+        sky.addColorStop(0.46, "#0b2433");
+        sky.addColorStop(0.78, "#291b2e");
+        sky.addColorStop(1, "#5c2738");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, width, shorelineY);
 
-        // Undulating romantic aurora ribbon across the upper sky
-        ctx.save();
-        for (let band = 0; band < 2; band++) {
-          ctx.beginPath();
-          const baseY = height * (0.2 + band * 0.09);
-          ctx.moveTo(0, baseY);
-          for (let x = 0; x <= width; x += 40) {
-            const wave =
-              Math.sin(x * 0.004 + t * (0.25 + band * 0.1) + band * 2) * 28 +
-              Math.cos(x * 0.009 - t * 0.18) * 14;
-            ctx.lineTo(x, baseY + wave);
-          }
-          ctx.lineTo(width, baseY + 130);
-          ctx.lineTo(0, baseY + 130);
-          ctx.closePath();
+        // Warm amber-rose sunset horizon glow behind the tree
+        const horizonGlow = ctx.createRadialGradient(
+          treeBase.x,
+          shorelineY,
+          10,
+          treeBase.x,
+          shorelineY - 20,
+          440 * treeScale
+        );
+        horizonGlow.addColorStop(0, "rgba(255, 182, 134, 0.36)");
+        horizonGlow.addColorStop(0.45, "rgba(255, 102, 140, 0.16)");
+        horizonGlow.addColorStop(1, "rgba(11, 36, 51, 0)");
+        ctx.fillStyle = horizonGlow;
+        ctx.fillRect(0, 0, width, shorelineY);
 
-          const aurGrad = ctx.createLinearGradient(0, baseY - 30, 0, baseY + 130);
-          if (band === 0) {
-            aurGrad.addColorStop(0, "rgba(255, 78, 146, 0)");
-            aurGrad.addColorStop(0.45, "rgba(255, 88, 152, 0.09)");
-            aurGrad.addColorStop(1, "rgba(148, 42, 165, 0)");
-          } else {
-            aurGrad.addColorStop(0, "rgba(255, 178, 142, 0)");
-            aurGrad.addColorStop(0.5, "rgba(232, 74, 158, 0.07)");
-            aurGrad.addColorStop(1, "rgba(65, 18, 92, 0)");
-          }
-          ctx.fillStyle = aurGrad;
-          ctx.fill();
-        }
-        ctx.restore();
-
-        // Luminous glowing moon in the upper-right sky
-        const moonX = width * 0.82;
-        const moonY = height * 0.17;
-        const moonR = clamp(Math.min(width, height) * 0.048, 22, 44);
-        const moonHalo = ctx.createRadialGradient(moonX, moonY, moonR * 0.4, moonX, moonY, moonR * 4.2);
-        moonHalo.addColorStop(0, "rgba(255, 228, 236, 0.34)");
-        moonHalo.addColorStop(0.35, "rgba(255, 154, 194, 0.14)");
-        moonHalo.addColorStop(1, "rgba(255, 154, 194, 0)");
-        ctx.fillStyle = moonHalo;
+        // Crescent Moon in the upper-left sky
+        const moonX = width * 0.18;
+        const moonY = height * 0.18;
+        const moonR = clamp(Math.min(width, height) * 0.044, 20, 40);
+        const mGlow = ctx.createRadialGradient(moonX, moonY, moonR * 0.4, moonX, moonY, moonR * 4.2);
+        mGlow.addColorStop(0, "rgba(255, 232, 198, 0.34)");
+        mGlow.addColorStop(0.4, "rgba(255, 190, 145, 0.12)");
+        mGlow.addColorStop(1, "rgba(255, 190, 145, 0)");
+        ctx.fillStyle = mGlow;
         ctx.beginPath();
         ctx.arc(moonX, moonY, moonR * 4.2, 0, Math.PI * 2);
         ctx.fill();
 
-        const moonDisc = ctx.createRadialGradient(
-          moonX - moonR * 0.25,
-          moonY - moonR * 0.25,
-          moonR * 0.1,
-          moonX,
-          moonY,
-          moonR
-        );
-        moonDisc.addColorStop(0, "#fffafc");
-        moonDisc.addColorStop(0.7, "#ffe4ef");
-        moonDisc.addColorStop(1, "#f7bfd8");
-        ctx.fillStyle = moonDisc;
+        ctx.save();
         ctx.beginPath();
         ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+        ctx.fillStyle = "#fff1dc";
         ctx.fill();
+        ctx.beginPath();
+        ctx.arc(moonX + moonR * 0.38, moonY - moonR * 0.18, moonR * 0.86, 0, Math.PI * 2);
+        ctx.fillStyle = "#081a27";
+        ctx.fill();
+        ctx.restore();
 
-        // Warm rose nebula aura behind the Love Tree
-        const aura = ctx.createRadialGradient(
-          centerHeartPos.x,
-          centerHeartPos.y + 32 * treeScale,
-          12,
-          centerHeartPos.x,
-          centerHeartPos.y + 32 * treeScale,
-          400 * treeScale
-        );
-        aura.addColorStop(0, "rgba(255, 82, 144, 0.28)");
-        aura.addColorStop(0.45, "rgba(202, 42, 112, 0.13)");
-        aura.addColorStop(1, "rgba(20, 6, 30, 0)");
-        ctx.fillStyle = aura;
-        ctx.fillRect(0, 0, width, height);
-
-        // Twinkling stars (some with delicate 4-point sparkle cross)
+        // Twinkling stars
         for (const s of stars) {
-          const twinkle = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
-          ctx.globalAlpha = twinkle * 0.9;
+          const tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+          ctx.globalAlpha = tw * 0.85;
           ctx.fillStyle = s.tint;
           ctx.beginPath();
           ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
           ctx.fill();
-
-          if (s.cross && twinkle > 0.78) {
-            ctx.strokeStyle = s.tint;
-            ctx.lineWidth = 0.7;
-            ctx.globalAlpha = (twinkle - 0.75) * 2.5;
-            const len = s.r * 3.4;
-            ctx.beginPath();
-            ctx.moveTo(s.x - len, s.y);
-            ctx.lineTo(s.x + len, s.y);
-            ctx.moveTo(s.x, s.y - len);
-            ctx.lineTo(s.x, s.y + len);
-            ctx.stroke();
-          }
         }
         ctx.globalAlpha = 1;
 
-        // Shooting stars
-        for (let i = shootingStars.length - 1; i >= 0; i--) {
-          const st = shootingStars[i];
-          ctx.save();
-          const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 0.14, st.y - st.vy * 0.14);
-          grad.addColorStop(0, `rgba(255, 244, 248, ${st.life})`);
-          grad.addColorStop(1, "rgba(255, 160, 200, 0)");
-          ctx.strokeStyle = grad;
-          ctx.lineWidth = 1.8;
-          ctx.lineCap = "round";
-          ctx.beginPath();
-          ctx.moveTo(st.x, st.y);
-          ctx.lineTo(st.x - st.vx * 0.14, st.y - st.vy * 0.14);
-          ctx.stroke();
-          ctx.restore();
-        }
+        // Calm shimmering lake below shorelineY
+        const water = ctx.createLinearGradient(0, shorelineY, 0, height);
+        water.addColorStop(0, "#3a1e2e");
+        water.addColorStop(0.32, "#132230");
+        water.addColorStop(1, "#040d14");
+        ctx.fillStyle = water;
+        ctx.fillRect(0, shorelineY, width, height - shorelineY);
 
-        // Enchanted rolling hill
+        // Animated golden-rose reflection shimmer in the water beneath the tree
+        ctx.save();
+        for (let row = 0; row < 22; row++) {
+          const p = row / 22;
+          const y = shorelineY + 10 + p * (height - shorelineY - 14);
+          const halfW = (130 - p * 85) * treeScale + Math.sin(t * 2.1 + row) * 18;
+          const xOffset = Math.sin(t * 1.6 + row * 0.9) * (8 + p * 12);
+          const alpha = (1 - p) * (0.14 + 0.08 * Math.sin(t * 2.4 + row));
+          ctx.fillStyle = row % 2 === 0 ? `rgba(255, 198, 146, ${alpha})` : `rgba(255, 120, 158, ${alpha})`;
+          ctx.beginPath();
+          ctx.ellipse(treeBase.x + xOffset, y, Math.max(16, halfW), 2.2, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Curved moonlit island bank where the twin-soul tree stands
         ctx.save();
         ctx.beginPath();
-        ctx.moveTo(0, height);
-        ctx.lineTo(0, groundY + 14);
-        ctx.quadraticCurveTo(width * 0.5, groundY - 28, width, groundY + 14);
-        ctx.lineTo(width, height);
+        ctx.ellipse(treeBase.x, shorelineY + 8 * treeScale, 155 * treeScale, 20 * treeScale, 0, Math.PI, 0);
         ctx.closePath();
-        const hillGrad = ctx.createLinearGradient(0, groundY - 28, 0, height);
-        hillGrad.addColorStop(0, "#290b28");
-        hillGrad.addColorStop(0.42, "#17061a");
-        hillGrad.addColorStop(1, "#070209");
-        ctx.fillStyle = hillGrad;
+        const bankGrad = ctx.createLinearGradient(0, shorelineY - 12 * treeScale, 0, shorelineY + 12 * treeScale);
+        bankGrad.addColorStop(0, "#38212e");
+        bankGrad.addColorStop(1, "#140c16");
+        ctx.fillStyle = bankGrad;
         ctx.fill();
 
-        // Warm pool of light on hill under the tree
-        const groundGlow = ctx.createRadialGradient(
-          treeOrigin.x,
-          groundY,
-          4,
-          treeOrigin.x,
-          groundY,
-          250 * treeScale
-        );
-        groundGlow.addColorStop(0, "rgba(255, 134, 178, 0.34)");
-        groundGlow.addColorStop(0.5, "rgba(255, 90, 148, 0.1)");
-        groundGlow.addColorStop(1, "rgba(255, 90, 148, 0)");
-        ctx.fillStyle = groundGlow;
-        ctx.fill();
-
-        // Gently swaying grass silhouettes
-        ctx.strokeStyle = "rgba(58, 16, 48, 0.85)";
-        ctx.lineWidth = 1.4;
-        ctx.lineCap = "round";
-        for (const g of grassBlades) {
-          const sway = Math.sin(t * 1.4 + g.phase) * 4 * treeScale;
-          ctx.beginPath();
-          ctx.moveTo(g.x, g.y);
-          ctx.quadraticCurveTo(g.x + g.lean * 0.4 + sway * 0.5, g.y - g.h * 0.5, g.x + g.lean + sway, g.y - g.h);
-          ctx.stroke();
-        }
-        ctx.restore();
-      }
-
-      // Glowing heart-seed awakening animation at the start of growth
-      function drawSeedAwakening(elapsed) {
-        if (elapsed > 1.3) return;
-        const p = clamp(elapsed / 0.9, 0, 1);
-        const fade = elapsed < 0.7 ? easeOutCubic(elapsed / 0.35) : clamp(1 - (elapsed - 0.7) / 0.6, 0, 1);
-
-        ctx.save();
-        const ringR = (10 + p * 75) * treeScale;
-        ctx.strokeStyle = `rgba(255, 180, 212, ${fade * 0.65})`;
-        ctx.lineWidth = 2;
+        // Soft shoreline rim highlight
+        ctx.strokeStyle = "rgba(255, 206, 168, 0.34)";
+        ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.ellipse(treeOrigin.x, treeOrigin.y + 4 * treeScale, ringR, ringR * 0.28, 0, 0, Math.PI * 2);
+        ctx.moveTo(0, shorelineY);
+        ctx.lineTo(width, shorelineY);
         ctx.stroke();
-
-        const orbGlow = ctx.createRadialGradient(
-          treeOrigin.x,
-          treeOrigin.y,
-          1,
-          treeOrigin.x,
-          treeOrigin.y,
-          28 * treeScale
-        );
-        orbGlow.addColorStop(0, `rgba(255, 240, 220, ${fade})`);
-        orbGlow.addColorStop(0.4, `rgba(255, 96, 152, ${fade * 0.7})`);
-        orbGlow.addColorStop(1, "rgba(255, 96, 152, 0)");
-        ctx.fillStyle = orbGlow;
-        ctx.beginPath();
-        ctx.arc(treeOrigin.x, treeOrigin.y, 28 * treeScale, 0, Math.PI * 2);
-        ctx.fill();
         ctx.restore();
       }
 
-      function drawTree(elapsed, t, swayAngle) {
+      // Draw twin-soul sweeping tree with spiraling golden light-ribbon growth
+      function drawTwinTree(elapsed, t, sway) {
         ctx.save();
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
 
-        // Curving graceful roots
-        const rootGrow = easeOutCubic((elapsed - 0.25) / 0.7);
-        if (rootGrow > 0) {
-          ctx.save();
-          ctx.globalAlpha = rootGrow;
-          for (let side of [-1, 1]) {
-            for (let r = 0; r < 2; r++) {
-              const reach = (32 + r * 24) * treeScale * rootGrow;
-              const drop = (8 + r * 4) * treeScale * rootGrow;
-              ctx.strokeStyle = r === 0 ? "#461e2a" : "#381621";
-              ctx.lineWidth = (9 - r * 3.5) * treeScale;
-              ctx.beginPath();
-              ctx.moveTo(treeOrigin.x + side * 6 * treeScale, treeOrigin.y - 4 * treeScale);
-              ctx.quadraticCurveTo(
-                treeOrigin.x + side * reach * 0.45,
-                treeOrigin.y + drop * 0.85,
-                treeOrigin.x + side * reach,
-                treeOrigin.y + drop
-              );
-              ctx.stroke();
-            }
-          }
-          ctx.restore();
-        }
-
-        // Trunk & organic branches
-        for (const b of branches) {
+        for (const b of boughs) {
           const p = easeOutCubic((elapsed - b.delay) / b.duration);
           if (p <= 0) continue;
 
-          const swayX = swayAngle * b.swayFactor * 24 * treeScale;
-          const endX = b.x2 + swayX;
-          const endY = b.y2 + Math.abs(swayX) * 0.08;
-          const ctrlX = b.cx + swayX * 0.5;
-          const ctrlY = b.cy;
+          const steps = b.isTrunk ? 26 : 18;
+          const maxStep = Math.max(1, Math.floor(steps * p));
+          let prev = evalCubic(b.p0, b.p1, b.p2, b.p3, 0);
 
-          const inv = 1 - p;
-          const tipX = inv * inv * b.x1 + 2 * inv * p * ctrlX + p * p * endX;
-          const tipY = inv * inv * b.y1 + 2 * inv * p * ctrlY + p * p * endY;
-          const subCtrlX = inv * b.x1 + p * ctrlX;
-          const subCtrlY = inv * b.y1 + p * ctrlY;
+          for (let i = 1; i <= maxStep; i++) {
+            const frac = (i / steps) * (p / (maxStep / steps));
+            const u = clamp((i / steps), 0, p);
+            const pt = evalCubic(b.p0, b.p1, b.p2, b.p3, u);
 
-          const barkGrad = ctx.createLinearGradient(b.x1, b.y1, tipX, tipY);
-          barkGrad.addColorStop(0, "#3a1924");
-          barkGrad.addColorStop(0.55, "#5a2837");
-          barkGrad.addColorStop(1, "#7c3b4f");
+            const swayWeight = b.isTrunk ? u * 0.45 : u;
+            const sx = sway * b.swayAmp * swayWeight;
+            const cur = { x: pt.x + sx, y: pt.y + Math.abs(sx) * 0.05 };
 
-          ctx.strokeStyle = barkGrad;
-          ctx.lineWidth = b.w1 + (b.w2 - b.w1) * p;
-          ctx.beginPath();
-          ctx.moveTo(b.x1, b.y1);
-          ctx.quadraticCurveTo(subCtrlX, subCtrlY, tipX, tipY);
-          ctx.stroke();
-
-          // Warm rose-gold rim light along bark
-          if (b.depth <= 4) {
-            ctx.strokeStyle = "rgba(255, 196, 218, 0.18)";
-            ctx.lineWidth = Math.max(1, ctx.lineWidth * 0.22);
+            const w = b.w1 + (b.w2 - b.w1) * u;
+            ctx.strokeStyle = b.isTrunk ? "#472531" : "#5e313d";
+            ctx.lineWidth = w;
             ctx.beginPath();
-            ctx.moveTo(b.x1 - b.w1 * 0.16, b.y1);
-            ctx.quadraticCurveTo(subCtrlX - b.w1 * 0.1, subCtrlY, tipX, tipY);
+            ctx.moveTo(prev.x, prev.y);
+            ctx.lineTo(cur.x, cur.y);
             ctx.stroke();
+
+            // Golden-ivory inner filament ribbon weaving along the bough
+            ctx.strokeStyle = b.isTrunk
+              ? `rgba(255, 214, 168, ${0.26 + 0.14 * Math.sin(t * 2 - u * 6)})`
+              : `rgba(255, 198, 174, 0.22)`;
+            ctx.lineWidth = Math.max(1, w * 0.2);
+            ctx.beginPath();
+            ctx.moveTo(prev.x - w * 0.12, prev.y);
+            ctx.lineTo(cur.x - w * 0.12, cur.y);
+            ctx.stroke();
+
+            prev = cur;
           }
 
-          // Glowing golden-rose tip spark while branch is actively growing
+          // Glowing golden growth spark at the tip while growing
           if (p < 0.98) {
+            const tip = evalCubic(b.p0, b.p1, b.p2, b.p3, p);
+            const sx = sway * b.swayAmp * p;
             ctx.save();
-            ctx.fillStyle = "#ffe3b8";
-            ctx.shadowColor = "#ff7aa8";
-            ctx.shadowBlur = 14;
+            ctx.fillStyle = "#ffe8bf";
+            ctx.shadowColor = "#ffb888";
+            ctx.shadowBlur = 16;
             ctx.beginPath();
-            ctx.arc(tipX, tipY, Math.max(2, b.w2 * 0.55), 0, Math.PI * 2);
+            ctx.arc(tip.x + sx, tip.y, Math.max(2.5, b.w2 * 0.75), 0, Math.PI * 2);
             ctx.fill();
             ctx.restore();
           }
         }
-
-        // Flowing luminous sap particles traveling up the living tree
-        for (const sp of sapPulses) {
-          const b = sp.branch;
-          const branchDone = clamp((elapsed - (b.delay + b.duration * 0.4)) / 0.5, 0, 1);
-          if (branchDone <= 0) continue;
-
-          const swayX = swayAngle * b.swayFactor * 24 * treeScale;
-          const pt = evalQuadBezier(b, sp.progress, swayX);
-          const alpha = Math.sin(sp.progress * Math.PI) * 0.65 * branchDone;
-          ctx.save();
-          ctx.globalAlpha = alpha;
-          ctx.fillStyle = sp.color;
-          ctx.shadowColor = sp.color;
-          ctx.shadowBlur = 10;
-          ctx.beginPath();
-          ctx.arc(pt.x, pt.y, sp.size, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-
         ctx.restore();
       }
 
-      function drawCanopyLayer(layerIndex, elapsed, t, swayAngle) {
-        const waveAge = (performance.now() - waveTriggerTime) / 1000;
-        for (const h of canopyHearts) {
-          if (h.layer !== layerIndex) continue;
-          const grow = easeOutBack((elapsed - h.delay) / 0.65);
+      // Draw hanging pendulum heart chimes + nestled blossom hearts
+      function drawHeartsAndChimes(elapsed, t, sway) {
+        const chimeAge = (performance.now() - chimeStartTime) / 1000;
+        const chimeBoost = chimeAge >= 0 && chimeAge < 3.5 ? Math.sin(chimeAge * 6) * Math.exp(-chimeAge * 0.9) * 0.26 : 0;
+
+        // 1. Hanging pendulum heart chimes on delicate golden threads
+        for (const hh of hangingHearts) {
+          const grow = easeOutBack((elapsed - hh.delay) / 0.65);
           if (grow <= 0.01) continue;
 
-          // Harmonic breeze ripple across the canopy
-          const breezeRipple = Math.sin(t * 1.45 - h.x * 0.01 + h.y * 0.008);
-          const pulse = 1 + 0.065 * Math.sin(t * h.pulseSpeed + h.pulsePhase) + 0.03 * breezeRipple;
+          const ax = hh.anchorX + sway * 13 * treeScale;
+          const ay = hh.anchorY + Math.abs(sway) * 1.2 * treeScale;
 
-          // Optional Bloom Wave pulse triggered by user
-          let waveBoost = 0;
-          if (waveAge >= 0 && waveAge < 2.2) {
-            const waveDist = Math.abs(waveAge * 0.72 - h.normDist);
-            if (waveDist < 0.24) {
-              waveBoost = Math.cos((waveDist / 0.24) * (Math.PI / 2)) * 0.28;
-            }
-          }
-
-          const swayX =
-            Math.sin(t * 1.2 + h.pulsePhase * 0.4) * h.swayAmp +
-            swayAngle * 22 * treeScale +
-            breezeRipple * 2.5 * treeScale;
-          const swayY = Math.cos(t * 0.95 + h.pulsePhase) * h.swayAmp * 0.35;
-
-          const x = h.x + swayX;
-          const y = h.y + swayY;
-
-          let pushX = 0;
-          let pushY = 0;
-          let extraScale = 1 + waveBoost;
+          let pointerPush = 0;
           if (pointer.active) {
-            const dx = x - pointer.x;
-            const dy = y - pointer.y;
+            const dx = ax - pointer.x;
+            const dy = ay + hh.cordLen - pointer.y;
             const dist = Math.hypot(dx, dy);
-            const radius = 105 * treeScale;
-            if (dist < radius && dist > 0.01) {
-              const force = easeInOutSine(1 - dist / radius);
-              pushX = (dx / dist) * force * 16 * treeScale;
-              pushY = (dy / dist) * force * 16 * treeScale;
-              extraScale += force * 0.26;
+            if (dist < 110 * treeScale && dist > 1) {
+              pointerPush = clamp((1 - dist / (110 * treeScale)) * (dx > 0 ? 0.35 : -0.35), -0.35, 0.35);
             }
           }
 
-          const layerDim = layerIndex === 0 ? 0.84 : 1;
+          const angle =
+            Math.sin(t * hh.freq + hh.phase) * hh.amp +
+            sway * 0.65 +
+            chimeBoost * Math.cos(hh.phase) +
+            pointerPush;
+
+          const len = hh.cordLen * clamp(grow, 0, 1);
+          const hx = ax + Math.sin(angle) * len;
+          const hy = ay + Math.cos(angle) * len;
+
+          // Delicate golden chime thread
+          ctx.save();
+          ctx.strokeStyle = `rgba(255, 224, 178, ${0.46 * clamp((elapsed - hh.delay) / 0.4, 0, 1)})`;
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(ax, ay);
+          ctx.lineTo(hx, hy - hh.size * 0.35);
+          ctx.stroke();
+          ctx.restore();
+
           drawHeartSprite(
             ctx,
-            x + pushX,
-            y + pushY,
-            h.size * grow * pulse * extraScale,
-            h.rot + swayAngle * 0.28 + breezeRipple * 0.06,
-            h.paletteIndex,
-            h.alpha * layerDim * clamp((elapsed - h.delay) / 0.4, 0, 1)
+            hx,
+            hy,
+            hh.size * grow,
+            -angle * 0.7,
+            hh.paletteIndex,
+            clamp((elapsed - hh.delay) / 0.4, 0, 1)
+          );
+        }
+
+        // 2. Blossom hearts along the sweeping boughs
+        for (const ch of crownHearts) {
+          const grow = easeOutBack((elapsed - ch.delay) / 0.6);
+          if (grow <= 0.01) continue;
+          const pulse = 1 + 0.05 * Math.sin(t * 1.8 + ch.phase);
+          const hx = ch.x + sway * 13 * treeScale;
+          const hy = ch.y + Math.sin(t * 1.3 + ch.phase) * 2.5 * treeScale;
+
+          drawHeartSprite(
+            ctx,
+            hx,
+            hy,
+            ch.size * grow * pulse,
+            ch.rot + sway * 0.25,
+            ch.paletteIndex,
+            ch.alpha * clamp((elapsed - ch.delay) / 0.4, 0, 1)
           );
         }
       }
 
-      // Radiant centerpiece Love Heart with "Masbha + Fatu" and orbiting hearts
-      function drawCenterpieceLove(elapsed, t, swayAngle) {
-        const appear = easeOutBack((elapsed - 2.35) / 1.0);
+      // Grand Royal Twin-Crest Heart at the crown of the tree with Dancing Script + Cinzel style
+      function drawCenterpieceCrest(elapsed, t, sway) {
+        const appear = easeOutBack((elapsed - 1.95) / 0.95);
         if (appear <= 0.01) return;
 
-        const heartbeat =
-          1 +
-          0.038 * Math.sin(t * 2.55) +
-          0.022 * Math.sin(t * 5.1 + 0.45);
-        const scale = appear * heartbeat;
-
-        const cx = centerHeartPos.x + swayAngle * 18 * treeScale;
-        const cy = centerHeartPos.y + Math.sin(t * 1.35) * 4 * treeScale;
-        const size = centerHeartPos.size * scale;
+        const pulse = 1 + 0.032 * Math.sin(t * 2.4);
+        const cx = crestPos.x + sway * 10 * treeScale;
+        const cy = crestPos.y + Math.sin(t * 1.2) * 3.5 * treeScale;
+        const size = crestPos.size * appear * pulse;
 
         ctx.save();
         ctx.translate(cx, cy);
-        ctx.rotate(swayAngle * 0.07);
 
-        // Double pulsing aura rings behind centerpiece heart
-        const halo = ctx.createRadialGradient(0, -size * 0.1, size * 0.08, 0, -size * 0.1, size * 1.65);
-        halo.addColorStop(0, "rgba(255, 92, 148, 0.62)");
-        halo.addColorStop(0.45, "rgba(255, 42, 102, 0.24)");
-        halo.addColorStop(1, "rgba(255, 42, 102, 0)");
+        // Warm golden-rose celestial halo
+        const halo = ctx.createRadialGradient(0, -size * 0.1, size * 0.08, 0, -size * 0.1, size * 1.55);
+        halo.addColorStop(0, "rgba(255, 206, 152, 0.56)");
+        halo.addColorStop(0.45, "rgba(255, 98, 138, 0.22)");
+        halo.addColorStop(1, "rgba(255, 98, 138, 0)");
         ctx.fillStyle = halo;
         ctx.beginPath();
-        ctx.arc(0, -size * 0.1, size * 1.65, 0, Math.PI * 2);
+        ctx.arc(0, -size * 0.1, size * 1.55, 0, Math.PI * 2);
         ctx.fill();
 
-        // Delicate rotating golden-rose filigree halo ring
+        // Outer subtle golden wreath arc
         ctx.save();
-        ctx.translate(0, -size * 0.12);
-        ctx.rotate(t * 0.18);
-        ctx.strokeStyle = "rgba(255, 222, 178, 0.25)";
-        ctx.lineWidth = 1.3;
-        ctx.setLineDash([4, 8]);
+        ctx.translate(0, -size * 0.13);
+        ctx.rotate(-t * 0.15);
+        ctx.strokeStyle = "rgba(255, 224, 178, 0.38)";
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([7, 7]);
         ctx.beginPath();
-        ctx.arc(0, 0, size * 0.78, 0, Math.PI * 2);
+        ctx.arc(0, 0, size * 0.8, 0, Math.PI * 2);
         ctx.stroke();
         ctx.restore();
 
-        // Main Heart body
+        // Main Heart Lantern Crest
         traceHeartPath(ctx, size);
-        const heartGrad = ctx.createLinearGradient(0, -size * 0.65, 0, size * 0.38);
-        heartGrad.addColorStop(0, "#ff8bb0");
-        heartGrad.addColorStop(0.42, "#ff2e6d");
-        heartGrad.addColorStop(1, "#980835");
+        const crestGrad = ctx.createRadialGradient(0, -size * 0.28, size * 0.06, 0, -size * 0.1, size * 0.72);
+        crestGrad.addColorStop(0, "#ffe0b8");
+        crestGrad.addColorStop(0.48, "#ff5c84");
+        crestGrad.addColorStop(1, "#8f1139");
 
-        ctx.shadowColor = "rgba(255, 68, 128, 0.9)";
-        ctx.shadowBlur = 32 * treeScale;
-        ctx.fillStyle = heartGrad;
+        ctx.shadowColor = "rgba(255, 172, 130, 0.85)";
+        ctx.shadowBlur = 28 * treeScale;
+        ctx.fillStyle = crestGrad;
         ctx.fill();
 
         ctx.shadowBlur = 0;
-        ctx.lineWidth = Math.max(1.8, 2.8 * treeScale);
-        ctx.strokeStyle = "rgba(255, 230, 218, 0.92)";
+        ctx.lineWidth = Math.max(2, 3 * treeScale);
+        ctx.strokeStyle = "#ffe9c8";
         ctx.stroke();
 
-        // Glossy inner highlight
-        ctx.save();
-        ctx.clip();
-        const gloss = ctx.createRadialGradient(-size * 0.24, -size * 0.44, 2, -size * 0.24, -size * 0.44, size * 0.58);
-        gloss.addColorStop(0, "rgba(255, 255, 255, 0.4)");
-        gloss.addColorStop(1, "rgba(255, 255, 255, 0)");
-        ctx.fillStyle = gloss;
-        ctx.fillRect(-size, -size, size * 2, size * 2);
-        ctx.restore();
-
-        // Calligraphy inside the main Love Heart
-        const textAlpha = clamp((elapsed - 2.65) / 0.7, 0, 1);
+        // New Typography inside centerpiece: Dancing Script + Cinzel
+        const textAlpha = clamp((elapsed - 2.3) / 0.7, 0, 1);
         ctx.globalAlpha = textAlpha;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.shadowColor = "rgba(70, 4, 26, 0.78)";
+        ctx.shadowColor = "rgba(58, 6, 24, 0.82)";
         ctx.shadowBlur = 10;
 
-        const nameSize = clamp(size * 0.22, 15, 32);
-        ctx.font = `600 ${nameSize}px "Great Vibes", "Cormorant Garamond", Georgia, cursive`;
-        ctx.fillStyle = "#fff9fb";
-        ctx.fillText("Masbha", 0, -size * 0.28);
+        const scriptSize = clamp(size * 0.24, 16, 34);
+        ctx.font = `700 ${scriptSize}px "Dancing Script", Georgia, cursive`;
+        ctx.fillStyle = "#fff9ef";
+        ctx.fillText("Masbha", 0, -size * 0.31);
 
-        const plusSize = clamp(size * 0.15, 11, 21);
-        ctx.font = `italic 700 ${plusSize}px "Cormorant Garamond", Georgia, serif`;
-        ctx.fillStyle = "#ffe0a8";
-        ctx.fillText("+", 0, -size * 0.13);
+        const ampSize = clamp(size * 0.16, 11, 21);
+        ctx.font = `700 ${ampSize}px "Cinzel", Georgia, serif`;
+        ctx.fillStyle = "#ffe0a3";
+        ctx.fillText("+", 0, -size * 0.155);
 
-        ctx.font = `600 ${nameSize}px "Great Vibes", "Cormorant Garamond", Georgia, cursive`;
-        ctx.fillStyle = "#fff9fb";
-        ctx.fillText("Fatu", 0, size * 0.02);
-
-        ctx.strokeStyle = "rgba(255, 224, 178, 0.62)";
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.moveTo(-size * 0.19, size * 0.16);
-        ctx.lineTo(size * 0.19, size * 0.16);
-        ctx.stroke();
-
-        // Orbiting "Masbha + Fatu" hearts around the centerpiece
-        for (let i = 0; i < 6; i++) {
-          const ang = t * 0.62 + (i * Math.PI * 2) / 6;
-          const ox = Math.cos(ang) * size * 0.82;
-          const oy = -size * 0.12 + Math.sin(ang) * size * 0.64;
-          const sAlpha = 0.72 + 0.28 * (0.5 + 0.5 * Math.sin(t * 2.8 + i));
-          drawHeartSprite(
-            ctx,
-            ox,
-            oy,
-            16 * treeScale,
-            Math.sin(ang) * 0.18,
-            i % HEART_PALETTES.length,
-            sAlpha * textAlpha
-          );
-        }
+        ctx.font = `700 ${clamp(size * 0.195, 14, 27)}px "Cinzel", Georgia, serif`;
+        ctx.fillStyle = "#fff4df";
+        ctx.fillText("FATU", 0, 0);
 
         ctx.restore();
       }
 
-      function updateAndDrawParticles(dt, elapsed, t) {
-        // Sap pulse progression
-        for (const sp of sapPulses) {
-          sp.progress += sp.speed * dt;
-          if (sp.progress > 1) sp.progress -= 1;
-        }
+      function updateAndDrawAtmosphere(dt, elapsed, t) {
+        // Rising wishing sky-lantern hearts
+        if (elapsed > 1.8) {
+          const fade = clamp((elapsed - 1.8) / 1.1, 0, 1);
+          for (let i = 0; i < skyLanterns.length; i++) {
+            const sl = skyLanterns[i];
+            sl.x += (sl.vx + Math.sin(t * 1.1 + sl.swayPhase) * 14) * dt;
+            sl.y += sl.vy * dt;
 
-        // Shooting stars timer & motion
-        if (elapsed > nextShootingStarAt) {
-          nextShootingStarAt = elapsed + 4.5 + Math.random() * 6;
-          const fromLeft = Math.random() > 0.35;
-          shootingStars.push({
-            x: fromLeft ? Math.random() * width * 0.5 : width * 0.5 + Math.random() * width * 0.45,
-            y: Math.random() * height * 0.3,
-            vx: (fromLeft ? 1 : -1) * (360 + Math.random() * 240),
-            vy: 140 + Math.random() * 110,
-            life: 1
-          });
-        }
-        for (let i = shootingStars.length - 1; i >= 0; i--) {
-          const st = shootingStars[i];
-          st.x += st.vx * dt;
-          st.y += st.vy * dt;
-          st.life -= 1.25 * dt;
-          if (st.life <= 0) shootingStars.splice(i, 1);
-        }
+            const topFade = sl.y < height * 0.16 ? clamp(sl.y / (height * 0.16), 0, 1) : 1;
+            drawHeartSprite(
+              ctx,
+              sl.x,
+              sl.y,
+              sl.size,
+              Math.sin(t * 1.4 + sl.swayPhase) * 0.12,
+              sl.paletteIndex,
+              sl.alpha * fade * topFade
+            );
 
-        // Resting ground hearts
-        for (const g of groundHearts) {
-          const a = clamp((elapsed - g.delay) / 0.85, 0, 1) * g.alpha;
-          drawHeartSprite(ctx, g.x, g.y, g.size, g.rot, g.paletteIndex, a);
-        }
-
-        // Floating fireflies
-        for (const f of fireflies) {
-          f.x += f.vx * dt + Math.sin(t * 0.95 + f.phase) * 10 * dt;
-          f.y += f.vy * dt;
-          if (f.y < -20) {
-            f.y = treeOrigin.y + 10;
-            f.x = Math.random() * width;
+            if (sl.y < -40) {
+              skyLanterns[i] = createSkyLantern(Math.random, false);
+            }
           }
-          if (f.x < -20) f.x = width + 20;
-          if (f.x > width + 20) f.x = -20;
-
-          const glow = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * 2.3 + f.phase));
-          ctx.save();
-          ctx.globalAlpha = glow * 0.8;
-          ctx.fillStyle = f.color;
-          ctx.shadowColor = f.color;
-          ctx.shadowBlur = 12;
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
         }
 
-        // Pointer stardust trail
-        for (let i = trailSparks.length - 1; i >= 0; i--) {
-          const ts = trailSparks[i];
-          ts.x += ts.vx * dt;
-          ts.y += ts.vy * dt;
-          ts.life -= 1.5 * dt;
-          if (ts.life <= 0) {
-            trailSparks.splice(i, 1);
+        // Interactive click/tap rising wish lanterns
+        for (let i = wishLanterns.length - 1; i >= 0; i--) {
+          const w = wishLanterns[i];
+          w.x += (w.vx + Math.sin(t * 2 + w.phase) * 16) * dt;
+          w.y += w.vy * dt;
+          w.vx *= 0.985;
+          w.life -= w.decay * dt;
+          if (w.life <= 0) {
+            wishLanterns.splice(i, 1);
+            continue;
+          }
+          drawHeartSprite(
+            ctx,
+            w.x,
+            w.y,
+            w.size * (0.78 + 0.22 * w.life),
+            w.rot,
+            w.paletteIndex,
+            w.life
+          );
+        }
+
+        // Water/air click ripples
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.r += (rp.maxR - rp.r) * 4.2 * dt;
+          rp.life -= 1.2 * dt;
+          if (rp.life <= 0) {
+            ripples.splice(i, 1);
             continue;
           }
           ctx.save();
-          ctx.globalAlpha = ts.life * 0.85;
-          ctx.fillStyle = ts.color;
-          ctx.shadowColor = ts.color;
-          ctx.shadowBlur = 8;
+          ctx.globalAlpha = rp.life * 0.5;
+          ctx.strokeStyle = "#ffd9a8";
+          ctx.lineWidth = 1.6;
           ctx.beginPath();
-          ctx.arc(ts.x, ts.y, ts.r * ts.life, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-
-        // Expanding bloom rings
-        for (let i = rings.length - 1; i >= 0; i--) {
-          const rg = rings[i];
-          rg.radius += (rg.maxRadius - rg.radius) * 5.2 * dt;
-          rg.life -= 1.35 * dt;
-          if (rg.life <= 0) {
-            rings.splice(i, 1);
-            continue;
-          }
-          ctx.save();
-          ctx.globalAlpha = rg.life * 0.55;
-          ctx.strokeStyle = rg.color;
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.arc(rg.x, rg.y, rg.radius, 0, Math.PI * 2);
+          ctx.ellipse(rp.x, rp.y, rp.r, rp.r * 0.28, 0, 0, Math.PI * 2);
           ctx.stroke();
           ctx.restore();
         }
 
-        // Falling love hearts drifting from the canopy
-        if (elapsed > 2.0) {
-          const globalFade = clamp((elapsed - 2.0) / 1.2, 0, 1);
-          for (let i = 0; i < fallingHearts.length; i++) {
-            const fh = fallingHearts[i];
-            fh.x += (fh.vx + Math.sin(t * 1.5 + fh.swayPhase) * 26) * dt;
-            fh.y += fh.vy * dt;
-            fh.rot += fh.rotSpeed * dt;
-
-            const groundFade =
-              fh.y > treeOrigin.y - 12 ? clamp(1 - (fh.y - (treeOrigin.y - 12)) / 38, 0, 1) : 1;
-            drawHeartSprite(
-              ctx,
-              fh.x,
-              fh.y,
-              fh.size,
-              fh.rot,
-              fh.paletteIndex,
-              fh.alpha * globalFade * groundFade
-            );
-
-            if (fh.y > treeOrigin.y + 30 || fh.x > width + 45) {
-              fallingHearts[i] = createFallingHeart(Math.random, false);
-            }
+        // Golden fireflies
+        for (const f of fireflies) {
+          f.x += f.vx * dt + Math.sin(t * 0.9 + f.phase) * 9 * dt;
+          f.y += f.vy * dt;
+          if (f.y < -15) {
+            f.y = shorelineY - 6;
+            f.x = Math.random() * width;
           }
-        }
+          if (f.x < -15) f.x = width + 15;
+          if (f.x > width + 15) f.x = -15;
 
-        // Interactive click/tap burst hearts
-        for (let i = burstHearts.length - 1; i >= 0; i--) {
-          const b = burstHearts[i];
-          b.x += b.vx * dt;
-          b.y += b.vy * dt;
-          b.vy += 86 * dt;
-          b.vx *= 0.985;
-          b.rot += b.rotSpeed * dt;
-          b.life -= b.decay * dt;
-
-          if (b.life <= 0) {
-            burstHearts.splice(i, 1);
-            continue;
-          }
-          drawHeartSprite(
-            ctx,
-            b.x,
-            b.y,
-            b.size * (0.72 + 0.28 * b.life),
-            b.rot,
-            b.paletteIndex,
-            b.life
-          );
+          const glow = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * 2.2 + f.phase));
+          ctx.save();
+          ctx.globalAlpha = glow * 0.78;
+          ctx.fillStyle = f.color;
+          ctx.shadowColor = f.color;
+          ctx.shadowBlur = 11;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
         }
       }
 
@@ -1287,32 +978,23 @@
 
         const elapsed = (now - startTime) / 1000;
         const t = now / 1000;
-        const swayAngle = Math.sin(t * 0.85) * 0.045 + Math.sin(t * 1.7) * 0.016;
+        const sway = Math.sin(t * 0.78) * 0.065 + Math.sin(t * 1.45) * 0.02;
 
-        drawBackground(t);
-        drawSeedAwakening(elapsed);
-        drawCanopyLayer(0, elapsed, t, swayAngle);
-        drawTree(elapsed, t, swayAngle);
-        drawCanopyLayer(1, elapsed, t, swayAngle);
-        drawCanopyLayer(2, elapsed, t, swayAngle);
-        drawCenterpieceLove(elapsed, t, swayAngle);
-        updateAndDrawParticles(dt, elapsed, t);
+        drawSkyAndWater(t);
+        drawTwinTree(elapsed, t, sway);
+        drawHeartsAndChimes(elapsed, t, sway);
+        drawCenterpieceCrest(elapsed, t, sway);
+        updateAndDrawAtmosphere(dt, elapsed, t);
 
         requestAnimationFrame(animate);
       }
 
-      // Events
       window.addEventListener("resize", resize);
 
       canvas.addEventListener("pointermove", (e) => {
         pointer.x = e.clientX;
         pointer.y = e.clientY;
         pointer.active = true;
-        if (Math.hypot(e.clientX - pointer.lastX, e.clientY - pointer.lastY) > 10) {
-          spawnTrailSpark(e.clientX, e.clientY);
-          pointer.lastX = e.clientX;
-          pointer.lastY = e.clientY;
-        }
       });
 
       canvas.addEventListener("pointerleave", () => {
@@ -1320,36 +1002,24 @@
       });
 
       canvas.addEventListener("pointerdown", (e) => {
-        spawnBurst(e.clientX, e.clientY, 16);
+        spawnWish(e.clientX, e.clientY, 8);
       });
 
       replayBtn.addEventListener("click", () => {
         startTime = performance.now();
-        waveTriggerTime = -999;
-        burstHearts = [];
-        rings = [];
-        shootingStars = [];
-        nextShootingStarAt = 2.0;
+        wishLanterns = [];
+        ripples = [];
         buildScene();
       });
 
-      waveBtn.addEventListener("click", () => {
-        waveTriggerTime = performance.now();
-        rings.push({
-          x: centerHeartPos.x,
-          y: centerHeartPos.y,
-          radius: 16,
-          maxRadius: 280 * treeScale,
-          life: 1,
-          color: "#ffd6a8"
-        });
+      chimeBtn.addEventListener("click", () => {
+        chimeStartTime = performance.now();
       });
 
-      burstBtn.addEventListener("click", () => {
-        spawnBurst(centerHeartPos.x, centerHeartPos.y, 26);
+      lanternBtn.addEventListener("click", () => {
+        spawnWish(crestPos.x, crestPos.y + 40 * treeScale, 16);
       });
 
-      // Initialize sprites immediately and refresh once web fonts finish loading
       buildHeartSprites();
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => {
